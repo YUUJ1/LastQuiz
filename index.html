@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Todo List</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="app">
+    <div class="wrap">
+      <h1>TODO LIST</h1>
+
+      <div class="topbar">
+        <div class="search">
+          <input id="searchInput" type="search" placeholder="Search note..." autocomplete="off" />
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z" stroke="currentColor" stroke-width="2"/>
+            <path d="M16.4 16.4 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div class="controls">
+          <div class="filter-wrap">
+            <select id="filterSelect" class="filter" aria-label="Filter">
+              <option value="all">ALL</option>
+              <option value="active">ACTIVE</option>
+              <option value="done">DONE</option>
+            </select>
+          </div>
+
+          <button id="themeBtn" class="icon-btn" aria-label="Toggle theme" title="Toggle theme">
+            <svg id="themeIcon" viewBox="0 0 24 24" fill="none" aria-hidden="true"></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="list" class="list" aria-live="polite"></div>
+
+      <div id="emptyState" class="empty">
+        <div class="card">
+          <img src="./empty.svg" alt="empty image">
+
+          <div class="label">Empty...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button class="fab" id="addBtn" aria-label="Add note" title="Add note">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+  </button>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="dialog">
+      <h2 id="modalTitle">NEW NOTE</h2>
+      <input id="noteInput" type="text" placeholder="Input your note..." maxlength="120" />
+      <div class="row">
+        <button class="btn ghost" id="cancelBtn" type="button">CANCEL</button>
+        <button class="btn primary" id="applyBtn" type="button">APPLY</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
